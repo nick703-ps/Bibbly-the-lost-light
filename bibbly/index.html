@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#071118">
+    <title>Bibbly | The Lost Light</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="game-shell" aria-label="Bibbly">
+        <header class="masthead">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true"><i></i></span>
+                <h1>Bibbly</h1>
+            </div>
+            <div class="toolbar">
+                <button id="pause" class="toolbar-button" type="button" disabled aria-label="Pause game" title="Pause game (Escape)">
+                    <span class="pause-icon" aria-hidden="true"></span>
+                    <span>Pause</span>
+                </button>
+                <button id="fullscreen" class="toolbar-button" type="button" aria-label="Enter fullscreen" aria-pressed="false">
+                    <span class="fullscreen-icon" aria-hidden="true"></span>
+                    <span id="fullscreen-label">Fullscreen</span>
+                </button>
+            </div>
+        </header>
+
+        <section id="stage" aria-label="Underwater adventure" tabindex="-1">
+            <canvas id="sea" width="960" height="540" aria-label="Underwater gameplay"></canvas>
+
+            <div id="hud" hidden>
+                <div class="hud-top">
+                    <div class="zone-status">
+                        <span id="depth" class="hud-label"></span>
+                        <strong id="level"></strong>
+                    </div>
+                    <div class="dive-status">
+                        <span class="hud-stat">
+                            <span class="hud-label">Health</span>
+                            <strong id="health"></strong>
+                        </span>
+                        <span class="hud-stat">
+                            <span class="hud-label">Crystals</span>
+                            <strong id="crystals"></strong>
+                        </span>
+                    </div>
+                </div>
+                <div class="hud-bottom">
+                    <div class="mission">
+                        <span id="objective"></span>
+                        <span id="navigation"></span>
+                    </div>
+                    <label class="boost-status" for="boost-meter">
+                        <span class="hud-label">Boost</span>
+                        <progress id="boost-meter" max="1" value="1"></progress>
+                    </label>
+                </div>
+            </div>
+
+            <div id="touch-controls" role="group" aria-label="Touch controls" hidden>
+                <div id="joystick" role="group" aria-label="Swim joystick. Drag to steer.">
+                    <div class="joystick-guides" aria-hidden="true"></div>
+                    <div class="joystick-knob" aria-hidden="true"></div>
+                </div>
+                <button id="boost" type="button" aria-label="Hold to boost" aria-pressed="false">
+                    <span aria-hidden="true">↑</span>Boost
+                </button>
+            </div>
+
+            <div id="overlay" data-screen="home" aria-labelledby="heading">
+                <div class="screen-panel">
+                    <h2 id="heading" tabindex="-1">The Lost Light</h2>
+                    <div id="story-art" hidden>
+                        <img id="story-image" alt="Scene from Bibbly's journey" hidden>
+                        <span id="story-placeholder" hidden>Scene artwork loading</span>
+                    </div>
+                    <p id="message"></p>
+                    <div id="actions"></div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="field-guide">
+            <span class="desktop-guide">
+                <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span class="key-choice">or</span> <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> Swim</span>
+                <span><kbd>Space</kbd> Boost</span>
+                <span><kbd>Esc</kbd> Pause</span>
+            </span>
+            <span class="touch-guide">Drag the joystick to swim <span aria-hidden="true">·</span> Hold Boost to surge</span>
+        </footer>
+        <p id="display-status" class="visually-hidden" aria-live="polite"></p>
+    </main>
+
+    <script type="module" src="game.js"></script>
+</body>
+</html>
